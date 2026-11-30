@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { TransitionLink } from "./Transition";
@@ -8,6 +8,7 @@ import { useLenis } from "./SmoothScroll";
 import { nav } from "@/lib/data";
 
 const ease = [0.76, 0, 0.24, 1] as const;
+const links = nav.filter((n) => n.href !== "/");
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -26,28 +27,50 @@ export default function Header() {
     };
     return lenis.on("scroll", onScroll);
   }, [lenis]);
+
   useEffect(() => {
     if (open) lenis?.stop();
     else lenis?.start();
   }, [open, lenis]);
 
+  // In-page anchors (Lookbook, Subscribe) glide with Lenis when the target is on this page.
+  const glide = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
+    const target = document.querySelector(hash);
+    if (!target) return; // not on this page: let the browser follow the link
+    e.preventDefault();
+    setOpen(false);
+    lenis?.start();
+    lenis?.scrollTo(target as HTMLElement, { duration: 1.6 });
+  };
+
+  const item = (n: { href: string; label: string }, className = "ulink") =>
+    n.href.includes("#") ? (
+      <a key={n.href} href={n.href} className={className} onClick={(e) => glide(e, n.href.slice(n.href.indexOf("#")))}>
+        {n.label}
+      </a>
+    ) : (
+      <TransitionLink key={n.href} href={n.href} className={className}>
+        {n.label}
+      </TransitionLink>
+    );
+
   return (
     <>
       <header className={`header ${tucked && !open ? "tucked" : ""}`}>
+        <nav aria-label="Primary" className="h-nav">
+          {links.map((n) => item(n))}
+        </nav>
         <TransitionLink href="/" className="logo" aria-label="FusionFad home">
           FusionFad
         </TransitionLink>
-        <nav aria-label="Primary">
-          {nav.map((n) => (
-            <TransitionLink key={n.href} href={n.href} className="ulink">
-              {n.label}
-            </TransitionLink>
-          ))}
-          <a href="#newsletter" className="ulink">Subscribe</a>
-        </nav>
-        <button className="menu-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-          {open ? "Close" : "Menu"}
-        </button>
+        <div className="h-right">
+          <a href="#newsletter" className="ulink h-sub" onClick={(e) => glide(e, "#newsletter")}>
+            Subscribe
+          </a>
+          <button className="menu-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </header>
 
       <AnimatePresence>
@@ -60,7 +83,7 @@ export default function Header() {
             transition={{ duration: 0.8, ease }}
           >
             <div>
-              {nav.map((n, i) => (
+              {[{ href: "/", label: "Home" }, ...links, { href: "/#newsletter", label: "Subscribe" }].map((n, i) => (
                 <div key={n.href} style={{ overflow: "clip" }}>
                   <motion.div
                     initial={{ y: "110%" }}
@@ -68,9 +91,7 @@ export default function Header() {
                     exit={{ y: "110%" }}
                     transition={{ duration: 0.8, ease, delay: 0.15 + i * 0.06 }}
                   >
-                    <TransitionLink href={n.href} className={i % 2 ? "italic" : ""}>
-                      {n.label}
-                    </TransitionLink>
+                    {item(n, "")}
                   </motion.div>
                 </div>
               ))}

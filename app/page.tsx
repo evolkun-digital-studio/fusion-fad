@@ -1,6 +1,7 @@
 import Hero from "@/components/home/Hero";
 import Statement from "@/components/home/Statement";
 import CoverStory from "@/components/home/CoverStory";
+import Lookbook from "@/components/home/Lookbook";
 import Manifesto from "@/components/home/Manifesto";
 import JournalGrid from "@/components/home/JournalGrid";
 import Band from "@/components/home/Band";
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <Statement />
       <CoverStory />
+      <Lookbook />
       <Manifesto />
       <JournalGrid />
       <Band />

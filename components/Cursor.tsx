@@ -66,10 +66,28 @@ export default function Cursor() {
         release();
       };
 
+      // When the page scrolls under a still pointer, re-check what is under it,
+      // so the label doesn't linger after its card has scrolled away.
+      let px = -1;
+      let py = -1;
+      const track = (e: PointerEvent) => { px = e.clientX; py = e.clientY; };
+      const recheck = () => {
+        if (!shown || px < 0) return;
+        const under = document.elementFromPoint(px, py)?.closest<HTMLElement>("[data-cursor]");
+        if (!under) {
+          gsap.to(el, { scale: 0, duration: 0.3, ease: "expo.out", overwrite: "auto" });
+          shown = false;
+        }
+      };
+
+      window.addEventListener("pointermove", track);
+      window.addEventListener("scroll", recheck, { passive: true });
       window.addEventListener("pointermove", move);
       document.documentElement.addEventListener("pointerleave", hide);
       window.addEventListener("pointerdown", hide);
       return () => {
+        window.removeEventListener("pointermove", track);
+        window.removeEventListener("scroll", recheck);
         window.removeEventListener("pointermove", move);
         document.documentElement.removeEventListener("pointerleave", hide);
         window.removeEventListener("pointerdown", hide);

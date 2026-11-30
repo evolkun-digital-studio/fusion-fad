@@ -33,7 +33,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
     <div className="preloader" ref={root} style={{ clipPath: "inset(0 0 0% 0)" }} aria-hidden>
       <div className="word">
         {WORD.map((c, i) => (
-          <span key={i} className={i < 6 ? "" : "italic"}>{c}</span>
+          <span key={i}>{c}</span>
         ))}
       </div>
       <p className="note">The fashion journal</p>

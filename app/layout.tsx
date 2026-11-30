@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: { title: "FusionFad", description: "The fashion journal.", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#f3f1ec", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#fffff", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

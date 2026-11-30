@@ -19,7 +19,14 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Layout shifts once the web font and images arrive; re-measure every scroll trigger then,
+    // otherwise triggers near the end of the page can sit past the last scroll position and never fire.
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh);
+
     return () => {
+      window.removeEventListener("load", refresh);
       gsap.ticker.remove(tick);
       instance.destroy();
     };

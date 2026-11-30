@@ -137,10 +137,30 @@ export const edit = [
   { title: "Merino roll-neck", note: "Powder blue, relaxed", image: u("photo-1504703395950-b89145a5425b", 1000) },
 ];
 
+/**
+ * Winter lookbook. Placement is on a 12-column grid: `col` is "start / span", `drop` pushes a frame down
+ * so the page reads like an exhibition wall rather than a uniform grid.
+ */
+export const lookbook = [
+  { title: "Rosso", note: "Floor-length crepe", col: "2 / span 3", drop: "0rem", ratio: "3 / 4", image: u("photo-1612336307429-8a898d10e223", 900) },
+  { title: "Open field", note: "Blush tulle", col: "6 / span 2", drop: "9rem", ratio: "4 / 5", image: u("photo-1581044777550-4cfa60707c03", 700) },
+  { title: "Plum", note: "Velvet, off the shoulder", col: "9 / span 4", drop: "3rem", ratio: "4 / 5", image: u("photo-1566174053879-31528523f8ae", 1100) },
+  { title: "Studio blue", note: "Navy merino", col: "1 / span 2", drop: "7rem", ratio: "3 / 4", image: u("photo-1534528741775-53994a69daeb", 700) },
+  { title: "Black tie, loosened", note: "Check wool, satin bow", col: "4 / span 4", drop: "0rem", ratio: "4 / 5", image: u("photo-1600091166971-7f9faad6c1e2", 1100) },
+  { title: "Red dot", note: "Silk, cut on the bias", col: "10 / span 2", drop: "12rem", ratio: "2 / 3", image: u("photo-1502716119720-b23a93e5fe1b", 700) },
+  { title: "Painted wall", note: "Ink cotton separates", col: "2 / span 3", drop: "4rem", ratio: "3 / 4", image: u("photo-1562572159-4efc207f5aff", 900) },
+  { title: "Sheer", note: "Black organza", col: "7 / span 2", drop: "10rem", ratio: "3 / 4", image: u("photo-1524504388940-b1c1722653e1", 700) },
+  { title: "Cobalt", note: "Two-piece, tailored", col: "10 / span 3", drop: "0rem", ratio: "2 / 3", image: u("photo-1617137968427-85924c800a22", 900) },
+  { title: "Teal hour", note: "Satin jumpsuit", col: "1 / span 4", drop: "2rem", ratio: "4 / 5", image: u("photo-1495385794356-15371f348c31", 1100) },
+  { title: "After dark", note: "Sequins, in pairs", col: "6 / span 3", drop: "11rem", ratio: "3 / 4", image: u("photo-1550614000-4895a10e1bfd", 900) },
+  { title: "Glass city", note: "White shirt, grey trouser", col: "11 / span 2", drop: "5rem", ratio: "3 / 4", image: u("photo-1621072156002-e2fccdc0b176", 700) },
+];
+
 export const categories = ["Runway", "Craft", "Style", "Trends", "Street", "Culture"];
 
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/journal", label: "Journal" },
+  { href: "/#lookbook", label: "Lookbook" },
   { href: "/about", label: "About" },
 ];

@@ -16,24 +16,22 @@ export default function Manifesto() {
         opacity: 1,
         stagger: 0.1,
         ease: "none",
-        scrollTrigger: { trigger: ref.current, start: "top 75%", end: "bottom 45%", scrub: true },
+        scrollTrigger: { trigger: ref.current, start: "top 75%", end: "bottom 50%", scrub: true },
       });
     },
     { scope: ref }
   );
 
   return (
-    <section className="section container" ref={ref}>
-      <p className="eyebrow" style={{ marginBottom: "2rem" }}>Our point of view</p>
-      <div className="manifesto">
-        <p>
-          {TEXT.split(" ").map((w, i) => (
-            <span key={i} className={`w ${["keep.", "slow", "hands"].includes(w) ? "italic" : ""}`}>
-              {w}{" "}
-            </span>
-          ))}
-        </p>
-      </div>
+    <section className="section g12 manifesto" ref={ref}>
+      <p className="sh-label">Point of view</p>
+      <p className="manifesto-text">
+        {TEXT.split(" ").map((w, i) => (
+          <span key={i} className="w">
+            {w}{" "}
+          </span>
+        ))}
+      </p>
     </section>
   );
 }

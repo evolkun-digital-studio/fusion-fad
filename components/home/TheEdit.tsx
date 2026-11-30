@@ -37,13 +37,14 @@ export default function TheEdit() {
   );
 
   return (
-    <section className="section" ref={root} style={{ display: "flex", flexDirection: "column", justifyContent: "center", minHeight: "100svh" }}>
-      <div className="container section-head">
-        <Reveal as="h2" className="display h2">
-          The <span className="italic">edit</span>
+    <section className="section edit-section" ref={root}>
+      <header className="sh g12">
+        <p className="sh-label">The edit</p>
+        <Reveal as="h2" className="sh-title display">
+          Six pieces we would buy again
         </Reveal>
-        <p className="lead">Six pieces our editors would buy again. Quiet, well made and built for years of wear.</p>
-      </div>
+        <p className="sh-aside">Quiet, well made and built for years of wear.</p>
+      </header>
       <div className="edit">
         <div className="edit-track">
           {edit.map((p) => (
@@ -51,8 +52,10 @@ export default function TheEdit() {
               <div className="card-media">
                 <Media src={p.image} alt={p.title} seed={p.title} />
               </div>
-              <h4>{p.title}</h4>
-              <p>{p.note}</p>
+              <div className="edit-cap">
+                <h4>{p.title}</h4>
+                <p>{p.note}</p>
+              </div>
             </article>
           ))}
         </div>

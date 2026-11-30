@@ -145,12 +145,14 @@ export default function Hero() {
         <h1 className="kicker" style={{ visibility: "hidden" }}>
           Clothes that hold time.
         </h1>
-        <div className="wordmark" aria-label="FusionFad">
-          {WORD.map((c, i) => (
-            <span className="ch" key={i} aria-hidden>
-              <span className={i < 6 ? "" : "italic"}>{c}</span>
-            </span>
-          ))}
+        <div className="fit">
+          <div className="wordmark" aria-label="FusionFad">
+            {WORD.map((c, i) => (
+              <span className="ch" key={i} aria-hidden>
+                <span>{c}</span>
+              </span>
+            ))}
+          </div>
         </div>
         <div className="hero-foot">
           <span className="scroll-cue"><i /> Scroll to read</span>

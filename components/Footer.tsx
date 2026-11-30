@@ -15,7 +15,7 @@ export default function Footer() {
         stagger: 0.04,
         ease: "expo.out",
         duration: 1.4,
-        scrollTrigger: { trigger: ".footer-word", start: "top 95%", once: true },
+        scrollTrigger: { trigger: ".footer-word", start: "top bottom", once: true },
       });
     },
     { scope: ref }
@@ -23,14 +23,12 @@ export default function Footer() {
 
   return (
     <footer className="footer" ref={ref}>
-      <div className="footer-cols">
-        <div>
+      <div className="g12 footer-cols">
+        <div className="fc-about">
           <h5>FusionFad</h5>
-          <p style={{ maxWidth: "30ch", color: "rgba(243,241,236,.7)" }}>
-            A journal about clothes, the people who make them and the people who wear them well.
-          </p>
+          <p>A journal about clothes, the people who make them and the people who wear them well.</p>
         </div>
-        <div>
+        <div className="fc-col">
           <h5>Read</h5>
           <ul>
             {categories.slice(0, 4).map((c) => (
@@ -40,7 +38,7 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-        <div>
+        <div className="fc-col">
           <h5>House</h5>
           <ul>
             <li><TransitionLink href="/about" className="ulink">About</TransitionLink></li>
@@ -48,7 +46,7 @@ export default function Footer() {
             <li><a href="mailto:hello@fusionfad.com" className="ulink">Contact</a></li>
           </ul>
         </div>
-        <div>
+        <div className="fc-col">
           <h5>Follow</h5>
           <ul>
             <li><a href="#" className="ulink">Instagram</a></li>
@@ -57,13 +55,17 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="footer-word" aria-hidden style={{ overflow: "clip", display: "flex" }}>
-        {"FusionFad".split("").map((c, i) => (
-          <span key={i} style={{ display: "inline-block" }} className={i < 6 ? "" : "italic"}>{c}</span>
-        ))}
+
+      <div className="fit">
+        <div className="footer-word" aria-hidden>
+          {"FusionFad".split("").map((c, i) => (
+            <span key={i}>{c}</span>
+          ))}
+        </div>
       </div>
+
       <div className="footer-base">
-        <span>© 2026 FusionFad. All rights reserved.</span>
+        <span>© 2026 FusionFad</span>
         <span>Made with care in India</span>
       </div>
     </footer>
