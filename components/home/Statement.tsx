@@ -1,15 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import Media from "../Media";
 import Arrow from "../Arrow";
-import { TransitionLink } from "../Transition";
 import { statement } from "@/lib/data";
 
 /**
  * Oversized statement with small photographs set into the type.
- * As the section scrolls through, each capsule opens up and the lines drift apart.
+ * As the section scrolls through, each capsule opens up and the lines drift into alignment.
  */
 export default function Statement() {
   const root = useRef<HTMLElement>(null);
@@ -40,9 +40,9 @@ export default function Statement() {
 
   return (
     <section className="statement container" ref={root}>
-      <p className="eyebrow">In this issue</p>
+      <p className="eyebrow">What we do</p>
 
-      <h2 className="st-text" aria-label="Cut slowly, woven by hand, worn for years.">
+      <h2 className="st-text" aria-label="Diagnose the brand, treat the store, grow the sales.">
         {statement.map((l, i) => (
           <span className={`st-line st-line-${i}`} key={l.before} aria-hidden>
             <span>{l.before}</span>
@@ -56,11 +56,11 @@ export default function Statement() {
 
       <div className="st-foot">
         <p className="lead">
-          Six stories about tailoring, handloom and the quiet art of keeping your clothes. Best read slowly.
+          Brand building, sales and store development for vintage resellers, wholesalers and retailers.
         </p>
-        <TransitionLink href="/journal" className="btn">
-          Open the issue <Arrow />
-        </TransitionLink>
+        <Link href="#services" className="btn">
+          See the practice <Arrow />
+        </Link>
       </div>
     </section>
   );

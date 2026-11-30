@@ -27,24 +27,31 @@ export default async function ArticlePage({ params }: Params) {
   return (
     <article>
       <ReadProgress />
-      <header className="container article-hero">
-        <p className="eyebrow">{a.category}</p>
-        <Reveal as="h1" className="display h1" trigger="load" delay={0.2}>
-          {a.title}
-        </Reveal>
-        <Reveal as="p" className="lead" trigger="load" delay={0.4}>
-          {a.dek}
-        </Reveal>
+      <header className="g12 article-hero">
+        <div className="ah-text">
+          <p className="sh-label">{a.category}</p>
+          <Reveal as="h1" className="display h1" trigger="load" delay={0.2}>
+            {a.title}
+          </Reveal>
+          <Reveal as="p" className="lead" trigger="load" delay={0.35}>
+            {a.dek}
+          </Reveal>
+          <div className="ah-byline">
+            <span className="ah-avatar" aria-hidden>
+              {a.author.split(" ").map((w) => w[0]).join("").slice(0, 2)}
+            </span>
+            <div>
+              <p className="ah-author">By {a.author}</p>
+              <p className="ah-date">
+                <time>{a.date}</time> <span aria-hidden>·</span> {a.read} read
+              </p>
+            </div>
+          </div>
+        </div>
+        <Parallax className="ah-media" src={a.image} alt={a.title} seed={a.slug} amount={4} priority />
       </header>
 
-      <Parallax className="article-media" src={a.image} alt={a.title} seed={a.slug} amount={15} priority />
-
       <div className="container article-body">
-        <aside className="byline">
-          <strong>{a.author}</strong>
-          <span>{a.date}</span>
-          <span>{a.read} read</span>
-        </aside>
         <div className="prose">
           {a.body.map((p, i) => (
             <p key={i}>{p}</p>

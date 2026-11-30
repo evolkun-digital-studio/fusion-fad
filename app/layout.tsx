@@ -6,6 +6,7 @@ import { TransitionProvider } from "@/components/Transition";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
+import BoardProvider from "@/components/board/BoardProvider";
 
 const sans = Google_Sans_Flex({
   subsets: ["latin"],
@@ -15,12 +16,13 @@ const sans = Google_Sans_Flex({
 });
 
 export const metadata: Metadata = {
-  title: { default: "FusionFad — The fashion journal", template: "%s — FusionFad" },
-  description: "FusionFad is a slow fashion magazine about cut, cloth, craft and the people who wear them well.",
-  openGraph: { title: "FusionFad", description: "The fashion journal.", type: "website" },
+  title: { default: "FusionFad — The doctor for clothing brands", template: "%s — FusionFad" },
+  description:
+    "Brand building, sales and Shopify, Wix or custom store development for vintage resellers, wholesalers and retailers. Plus a free board to show your work.",
+  openGraph: { title: "FusionFad", description: "The doctor for clothing brands.", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#fffff", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -28,10 +30,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SmoothScroll>
           <TransitionProvider>
-            <Header />
-            <main>{children}</main>
-            <Footer />
-            <Cursor />
+            <BoardProvider>
+              <Header />
+              <main>{children}</main>
+              <Footer />
+              <Cursor />
+            </BoardProvider>
           </TransitionProvider>
         </SmoothScroll>
       </body>

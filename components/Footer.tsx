@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { TransitionLink } from "./Transition";
@@ -42,7 +43,7 @@ export default function Footer() {
           <h5>House</h5>
           <ul>
             <li><TransitionLink href="/about" className="ulink">About</TransitionLink></li>
-            <li><a href="#newsletter" className="ulink">Newsletter</a></li>
+            <li><Link href="/#newsletter" className="ulink">Newsletter</Link></li>
             <li><a href="mailto:hello@fusionfad.com" className="ulink">Contact</a></li>
           </ul>
         </div>

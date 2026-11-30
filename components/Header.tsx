@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { TransitionLink } from "./Transition";
 import { useLenis } from "./SmoothScroll";
+import { useBoard } from "./board/BoardProvider";
 import { nav } from "@/lib/data";
 
 const ease = [0.76, 0, 0.24, 1] as const;
@@ -15,6 +17,7 @@ export default function Header() {
   const [tucked, setTucked] = useState(false);
   const pathname = usePathname();
   const lenis = useLenis();
+  const { profile, openUpload, requestSignIn } = useBoard();
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -33,7 +36,7 @@ export default function Header() {
     else lenis?.start();
   }, [open, lenis]);
 
-  // In-page anchors (Lookbook, Subscribe) glide with Lenis when the target is on this page.
+  // In-page anchors (Services, Newsletter) glide with Lenis when the target is on this page.
   const glide = (e: MouseEvent<HTMLAnchorElement>, hash: string) => {
     const target = document.querySelector(hash);
     if (!target) return; // not on this page: let the browser follow the link
@@ -45,9 +48,9 @@ export default function Header() {
 
   const item = (n: { href: string; label: string }, className = "ulink") =>
     n.href.includes("#") ? (
-      <a key={n.href} href={n.href} className={className} onClick={(e) => glide(e, n.href.slice(n.href.indexOf("#")))}>
+      <Link key={n.href} href={n.href} className={className} onClick={(e) => glide(e, n.href.slice(n.href.indexOf("#")))}>
         {n.label}
-      </a>
+      </Link>
     ) : (
       <TransitionLink key={n.href} href={n.href} className={className}>
         {n.label}
@@ -64,9 +67,12 @@ export default function Header() {
           FusionFad
         </TransitionLink>
         <div className="h-right">
-          <a href="#newsletter" className="ulink h-sub" onClick={(e) => glide(e, "#newsletter")}>
-            Subscribe
-          </a>
+          {profile ? (
+            <TransitionLink href={`/@${profile.handle}`} className="ulink h-sub">@{profile.handle}</TransitionLink>
+          ) : (
+            <button className="ulink h-sub" onClick={() => requestSignIn()}>Sign in</button>
+          )}
+          <button className="h-upload" onClick={openUpload}>Upload</button>
           <button className="menu-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
             {open ? "Close" : "Menu"}
           </button>
@@ -83,7 +89,7 @@ export default function Header() {
             transition={{ duration: 0.8, ease }}
           >
             <div>
-              {[{ href: "/", label: "Home" }, ...links, { href: "/#newsletter", label: "Subscribe" }].map((n, i) => (
+              {[{ href: "/", label: "Home" }, ...links, profile ? { href: `/@${profile.handle}`, label: "Your page" } : { href: "/#newsletter", label: "Newsletter" }].map((n, i) => (
                 <div key={n.href} style={{ overflow: "clip" }}>
                   <motion.div
                     initial={{ y: "110%" }}

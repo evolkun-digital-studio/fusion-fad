@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 
 type Props = {
@@ -10,18 +11,21 @@ type Props = {
   priority?: boolean;
 };
 
-/** Plain <img> with a graceful fallback, so the demo never shows a broken image. */
+/** Optimized image with a graceful fallback, so the demo never shows a broken image. */
 export default function Media({ src, alt, seed = "fusionfad", className, priority }: Props) {
   const [url, setUrl] = useState(src);
+  const bypassOptimizer = url.startsWith("data:") || url.startsWith("blob:");
+
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
+    <Image
       src={url}
       alt={alt}
+      width={1200}
+      height={1600}
+      sizes="100vw"
       className={className}
-      loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
+      preload={priority}
+      unoptimized={bypassOptimizer}
       onError={() => setUrl(`https://picsum.photos/seed/${encodeURIComponent(seed)}/1200/1600?grayscale`)}
     />
   );

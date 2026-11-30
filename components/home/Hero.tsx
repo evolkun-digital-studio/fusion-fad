@@ -2,9 +2,10 @@
 
 import { useRef } from "react";
 import { gsap, SplitText, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { usePageReady } from "../Transition";
+import { TransitionLink, usePageReady } from "../Transition";
+import Arrow from "../Arrow";
 import Media from "../Media";
-import { looks } from "@/lib/data";
+import { contactHref, looks } from "@/lib/data";
 
 const WORD = "FusionFad".split("");
 const HOLD = 5.5; // seconds each look stays on screen
@@ -67,7 +68,7 @@ export default function Hero() {
         .fromTo(".wordmark .ch > span", { y: 0, yPercent: 105 }, { yPercent: 0, duration: 1.4, stagger: 0.05, ease: "expo.out" }, 0.55)
         .set(".kicker", { visibility: "visible" }, 0.7)
         .from(kicker.lines, { yPercent: 110, duration: 1.2, stagger: 0.1, ease: "expo.out" }, 0.8)
-        .from(".hero-top > *, .hero-foot > *", { opacity: 0, y: 12, duration: 1, stagger: 0.06, ease: "expo.out" }, 1)
+        .from(".hero-top > *, .hero-cta > *, .hero-foot > *", { opacity: 0, y: 12, duration: 1, stagger: 0.06, ease: "expo.out" }, 1)
         .add(hold, 1.4);
 
       // Pause the loop while the hero is off screen.
@@ -131,20 +132,26 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-top">
-        <p className="tag">The Winter Issue</p>
-        <p className="tag hero-cap hide-sm" aria-hidden>
-          {looks.map((l, i) => (
-            <span key={l.caption} style={i ? { transform: "translateY(110%)" } : undefined}>{l.caption}</span>
-          ))}
-        </p>
-        <p className="tag">Nov 2026</p>
-      </div>
+      <ul className="hero-top" aria-label="What we do">
+        <li className="tag">Brand building</li>
+        <li className="tag hide-sm">Sales</li>
+        <li className="tag">Shopify, Wix &amp; custom stores</li>
+      </ul>
 
       <div className="hero-title">
-        <h1 className="kicker" style={{ visibility: "hidden" }}>
-          Clothes that hold time.
-        </h1>
+        <div className="hero-row">
+          <h1 className="kicker" style={{ visibility: "hidden" }}>
+            The doctor for clothing brands.
+          </h1>
+          <div className="hero-cta">
+            <a href={contactHref} className="btn white">
+              Book a free diagnosis <Arrow />
+            </a>
+            <TransitionLink href="/board" className="ulink">
+              Post on the board
+            </TransitionLink>
+          </div>
+        </div>
         <div className="fit">
           <div className="wordmark" aria-label="FusionFad">
             {WORD.map((c, i) => (
@@ -155,7 +162,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-foot">
-          <span className="scroll-cue"><i /> Scroll to read</span>
+          <span className="scroll-cue"><i /> For resellers, wholesalers &amp; retailers</span>
           <div className="hero-bars" role="group" aria-label="Cover looks">
             {looks.map((l, i) => (
               <button key={l.caption} onClick={() => goTo.current(i)} aria-label={`Show look: ${l.caption}`}>
@@ -163,7 +170,11 @@ export default function Hero() {
               </button>
             ))}
           </div>
-          <span className="hide-sm">Fashion, craft and culture</span>
+          <p className="hero-cap hide-sm" aria-hidden>
+            {looks.map((l, i) => (
+              <span key={l.caption} style={i ? { transform: "translateY(110%)" } : undefined}>{l.caption}</span>
+            ))}
+          </p>
         </div>
       </div>
     </section>

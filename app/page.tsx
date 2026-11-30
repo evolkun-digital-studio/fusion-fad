@@ -1,11 +1,11 @@
 import Hero from "@/components/home/Hero";
 import Statement from "@/components/home/Statement";
-import CoverStory from "@/components/home/CoverStory";
-import Lookbook from "@/components/home/Lookbook";
+import Services from "@/components/home/Services";
+import BoardPreview from "@/components/home/BoardPreview";
 import Manifesto from "@/components/home/Manifesto";
+import CoverStory from "@/components/home/CoverStory";
 import JournalGrid from "@/components/home/JournalGrid";
 import Band from "@/components/home/Band";
-import TheEdit from "@/components/home/TheEdit";
 import Newsletter from "@/components/home/Newsletter";
 
 export default function Home() {
@@ -13,12 +13,12 @@ export default function Home() {
     <>
       <Hero />
       <Statement />
-      <CoverStory />
-      <Lookbook />
+      <Services />
+      <BoardPreview />
       <Manifesto />
+      <CoverStory />
       <JournalGrid />
       <Band />
-      <TheEdit />
       <Newsletter />
     </>
   );

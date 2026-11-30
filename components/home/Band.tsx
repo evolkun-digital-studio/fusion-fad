@@ -4,8 +4,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import Media from "../Media";
 import Arrow from "../Arrow";
-import { TransitionLink } from "../Transition";
-import { media } from "@/lib/data";
+import { contactHref, media } from "@/lib/data";
 
 /**
  * "Made to last": a pinned moment. A small framed photograph opens out to fill the screen
@@ -77,12 +76,12 @@ export default function Band() {
 
       <div className="band-foot">
         <p>
-          In a village outside Varanasi, a single sari can take six weeks on the loom.
-          We went to meet the weavers who refuse to hurry.
+          Good clothes deserve a business that lasts as long as they do. We build the name, the store and the sales
+          behind them, then stay for the check-ups.
         </p>
-        <TransitionLink href="/journal/handloom-is-the-new-luxury" className="btn light">
-          Inside the looms <Arrow />
-        </TransitionLink>
+        <a href={contactHref} className="btn light">
+          Book a free diagnosis <Arrow />
+        </a>
       </div>
     </section>
   );

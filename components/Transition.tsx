@@ -35,6 +35,8 @@ const labelFor = (href: string) => {
   if (href.startsWith("/journal/")) return "Reading";
   if (href.startsWith("/journal")) return "Journal";
   if (href.startsWith("/about")) return "About";
+  if (href.startsWith("/board")) return "The board";
+  if (href.startsWith("/@")) return href.slice(1);
   return "FusionFad";
 };
 

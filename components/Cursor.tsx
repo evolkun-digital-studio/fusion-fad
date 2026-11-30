@@ -46,7 +46,7 @@ export default function Cursor() {
           setLabel(target.dataset.cursor);
         }
 
-        const btn = t?.closest<HTMLElement>(".btn, .magnetic");
+        const btn = t?.closest<HTMLElement>(".magnetic");
         if (btn !== magnet) release();
         if (btn) {
           magnet = btn;
