@@ -1,0 +1,146 @@
+// Static demo content. Swap with a CMS later — the shape is ready for it.
+
+const u = (id: string, w = 1600) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&crop=faces,center&w=${w}&q=80`;
+
+export const media = {
+  cover: u("photo-1571513722275-4b41940f54b8", 1800),
+  manifesto: u("photo-1509319117193-57bab727e09d", 2200),
+  about: u("photo-1551232864-3f0890e580d9", 2200),
+};
+
+/** Opening statement: words with small photographs set between them. */
+export const statement = [
+  { before: "Cut", after: "slowly,", italic: false, image: u("photo-1523381210434-271e8be1f52b", 600) },
+  { before: "woven", after: "by hand,", italic: true, image: u("photo-1516762689617-e1cffcef479d", 600) },
+  { before: "worn", after: "for years.", italic: false, image: u("photo-1525507119028-ed4c629a60a3", 600) },
+];
+
+/** Hero cover looks. They rotate on a slow loop behind the wordmark. */
+export const looks = [
+  { image: u("photo-1611042553365-9b101441c135", 2400), caption: "Cream linen, soft felt", alt: "Model in a felt hat and cream linen shirt" },
+  { image: u("photo-1618244972963-dbee1a7edc95", 2400), caption: "Camel wool against the ivy", alt: "Model in a long camel coat beside an ivy-covered wall" },
+  { image: u("photo-1485462537746-965f33f7f6a7", 2400), caption: "A rose coat in the arcade", alt: "Model in a pink wool coat walking through a stone arcade" },
+];
+
+export type Article = {
+  slug: string;
+  title: string;
+  dek: string;
+  category: string;
+  author: string;
+  date: string;
+  read: string;
+  image: string;
+  body: string[];
+};
+
+export const articles: Article[] = [
+  {
+    slug: "the-quiet-return-of-tailoring",
+    title: "The quiet return of tailoring",
+    dek: "Sharp shoulders are out. Soft structure, long lines and a lot of patience are in.",
+    category: "Runway",
+    author: "Meera Kapoor",
+    date: "Nov 24, 2026",
+    read: "6 min",
+    image: u("photo-1571513722275-4b41940f54b8"),
+    body: [
+      "Walk through any atelier this season and you'll hear the same word repeated: ease. The suit, long a uniform of power, is being cut for the body that moves inside it.",
+      "Designers are dropping the padding and lengthening the jacket, letting wool fall from the shoulder rather than sit on it. The result looks effortless, which is exactly how hard it is to make.",
+      "What ties the collections together is restraint. One colour, one fabric, one idea carried all the way through. It's a reminder that the most modern thing a garment can do is last.",
+    ],
+  },
+  {
+    slug: "handloom-is-the-new-luxury",
+    title: "Handloom is the new luxury",
+    dek: "Inside the weaving clusters turning centuries of craft into the most wanted fabric of the year.",
+    category: "Craft",
+    author: "Arjun Rao",
+    date: "Nov 18, 2026",
+    read: "9 min",
+    image: u("photo-1520006403909-838d6b92c22e"),
+    body: [
+      "In a small village outside Varanasi, a single sari can take six weeks. The loom clacks from morning until the light goes, and nothing about the rhythm has changed in generations.",
+      "What has changed is who's watching. A new generation of labels is partnering directly with weavers, paying fairly, and putting the maker's name on the label.",
+      "The appeal is simple: in a world of instant everything, a fabric that holds time inside it feels like the rarest thing you can own.",
+    ],
+  },
+  {
+    slug: "white-shirt-forty-ways",
+    title: "One white shirt, forty ways",
+    dek: "Our editors spent a month with a single shirt. Here's everything it became.",
+    category: "Style",
+    author: "Sana Iyer",
+    date: "Nov 12, 2026",
+    read: "4 min",
+    image: u("photo-1617019114583-affb34d1b3cd"),
+    body: [
+      "It started as a dare: could one crisp poplin shirt carry an entire month of dressing? By day thirty, the answer was obvious.",
+      "Tucked into wide trousers for the office, knotted over a slip skirt for dinner, worn open as a jacket at the beach. The shirt adapted every time.",
+      "The lesson isn't about the shirt. It's about buying fewer, better things and getting creative with what's already in the wardrobe.",
+    ],
+  },
+  {
+    slug: "the-colour-of-the-season-is-stone",
+    title: "The colour of the season is stone",
+    dek: "Neither grey nor beige, the in-between shade quietly running every collection.",
+    category: "Trends",
+    author: "Kabir Malhotra",
+    date: "Nov 06, 2026",
+    read: "5 min",
+    image: u("photo-1475180098004-ca77a66827be"),
+    body: [
+      "Look closely at the runways and you'll see it everywhere: a warm, chalky neutral that reads differently in every light.",
+      "Stone works because it doesn't compete. It lets texture, cut and silhouette do the talking.",
+      "Wear it head to toe for maximum calm, or let it ground a single bright piece.",
+    ],
+  },
+  {
+    slug: "street-style-mumbai",
+    title: "Street style, Mumbai edition",
+    dek: "Monsoon-proof layers, borrowed tailoring and the sneakers everyone's queuing for.",
+    category: "Street",
+    author: "Ishaan Desai",
+    date: "Oct 30, 2026",
+    read: "7 min",
+    image: u("photo-1588117260148-b47818741c74"),
+    body: [
+      "Mumbai dresses for weather and for each other. The result is a street style that's practical, playful and impossible to copy.",
+      "Oversized shirts double as rain layers. Linen trousers are rolled to the ankle. Footwear is chosen for puddles first and looks a very close second.",
+      "Above all, it's personal. Nobody here is dressing for a trend report.",
+    ],
+  },
+  {
+    slug: "archive-dressing",
+    title: "Why everyone is shopping the archive",
+    dek: "Vintage stopped being a niche. It became the smartest way to build a wardrobe.",
+    category: "Culture",
+    author: "Meera Kapoor",
+    date: "Oct 22, 2026",
+    read: "8 min",
+    image: u("photo-1532453288672-3a27e9be9efd"),
+    body: [
+      "The most interesting pieces at parties this year weren't new. They were found, inherited or hunted down over months.",
+      "Archive dressing rewards patience and knowledge. It's a way of owning something nobody else has, with a story already stitched in.",
+      "It also happens to be the most sustainable choice in fashion. Good taste and good sense, for once, pointing the same way.",
+    ],
+  },
+];
+
+export const edit = [
+  { title: "Wool overshirt", note: "Black, horn buttons", image: u("photo-1507680434567-5739c80be1ac", 1000) },
+  { title: "Wide trouser", note: "High rise, pressed crease", image: u("photo-1506629082955-511b1aa562c8", 1000) },
+  { title: "Oxford shirt", note: "Washed, pale blue", image: u("photo-1558171813-4c088753af8f", 1000) },
+  { title: "Silk slip", note: "Bias cut, mist", image: u("photo-1539008835657-9e8e9680c956", 1000) },
+  { title: "Leather boot", note: "Hand-welted, cognac", image: u("photo-1479064555552-3ef4979f8908", 1000) },
+  { title: "Merino roll-neck", note: "Powder blue, relaxed", image: u("photo-1504703395950-b89145a5425b", 1000) },
+];
+
+export const categories = ["Runway", "Craft", "Style", "Trends", "Street", "Culture"];
+
+export const nav = [
+  { href: "/", label: "Home" },
+  { href: "/journal", label: "Journal" },
+  { href: "/about", label: "About" },
+];
