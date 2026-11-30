@@ -35,78 +35,6 @@ export const statement = [
   },
 ];
 
-/** Who the practice is for. */
-export const audiences = [
-  "Vintage resellers",
-  "Wholesalers",
-  "Retailers",
-  "Independent labels",
-];
-
-/** The three departments of the practice: what it looks like when something is wrong, and what we do about it. */
-export const services = [
-  {
-    id: "brand",
-    name: "Brand building",
-    symptoms: [
-      "Great stock, forgettable name",
-      "Looks like every other seller",
-      "Photos that undersell the clothes",
-    ],
-    treatment: [
-      "Naming and identity",
-      "Photography and lookbook direction",
-      "Tone of voice and packaging",
-      "Social and launch planning",
-    ],
-  },
-  {
-    id: "sales",
-    name: "Sales",
-    symptoms: [
-      "Visitors, but no checkouts",
-      "Wholesale buyers go quiet",
-      "Drops that sell out too slowly",
-    ],
-    treatment: [
-      "Pricing and product pages",
-      "Line sheets and buyer outreach",
-      "Email, drops and restocks",
-      "Marketplace listings",
-    ],
-  },
-  {
-    id: "development",
-    name: "Store development",
-    symptoms: [
-      "A slow, template-looking store",
-      "Stuck on the wrong platform",
-      "No way to take wholesale orders",
-    ],
-    treatment: [
-      "Shopify and Wix builds",
-      "Custom storefronts",
-      "Platform migrations",
-      "Wholesale and B2B portals",
-    ],
-    platforms: ["Shopify", "Wix", "Custom", "WooCommerce", "Squarespace"],
-  },
-];
-
-/** How a project runs, start to finish. */
-export const process = [
-  {
-    name: "Diagnose",
-    note: "A free first look at your brand, store and numbers.",
-  },
-  {
-    name: "Prescribe",
-    note: "A short plan: what to fix first and what it costs.",
-  },
-  { name: "Treat", note: "We design, build and launch, with you in the room." },
-  { name: "Check-up", note: "Monthly reviews so the results hold." },
-];
-
 export const contactHref = "mailto:hello@fusionfad.com?subject=Consultation";
 
 export type SellerType =
@@ -574,7 +502,7 @@ export const categories = [
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/#services", label: "Services" },
+  { href: "/#services", label: "How it works" },
   { href: "/board", label: "Board" },
   { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },

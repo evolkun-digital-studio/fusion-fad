@@ -59,7 +59,7 @@ export default function Statement() {
           Brand building, sales and store development for vintage resellers, wholesalers and retailers.
         </p>
         <Link href="#services" className="btn">
-          See the practice <Arrow />
+          See how it works <Arrow />
         </Link>
       </div>
     </section>
