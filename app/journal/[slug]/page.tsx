@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { articles } from "@/lib/data";
+import { getArticleBySlug, getPublishedArticles } from "@/lib/content";
 import Reveal from "@/components/Reveal";
 import Parallax from "@/components/Parallax";
 import ArticleCard from "@/components/ArticleCard";
@@ -14,15 +15,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
-  const a = articles.find((x) => x.slug === slug);
+  const a = await getArticleBySlug(slug);
   return a ? { title: a.title, description: a.dek } : {};
 }
 
 export default async function ArticlePage({ params }: Params) {
   const { slug } = await params;
-  const a = articles.find((x) => x.slug === slug);
+  const [a, published] = await Promise.all([getArticleBySlug(slug), getPublishedArticles()]);
   if (!a) notFound();
-  const more = articles.filter((x) => x.slug !== a.slug).slice(0, 3);
+  const more = published.filter((x) => x.slug !== a.slug).slice(0, 3);
 
   return (
     <article>

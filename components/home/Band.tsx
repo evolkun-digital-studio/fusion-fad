@@ -55,7 +55,7 @@ export default function Band() {
           .fromTo(".bw-r", { x: 0 }, { x: toRight, duration: 0.8, ease: "power2.inOut" }, 0.1)
           .fromTo(".band-shade", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 0.3)
           .fromTo(".band-word", { color: "#111110" }, { color: "#ffffff", duration: 0.4 }, 0.3)
-          .fromTo(".band-foot > *", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.06, ease: "power2.out" }, 0.8)
+          .fromTo(".band-foot p", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0.8)
           .to({}, { duration: 0.2 }); // short hold on the finished frame before releasing the pin
       });
     },

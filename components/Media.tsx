@@ -9,12 +9,30 @@ type Props = {
   seed?: string;
   className?: string;
   priority?: boolean;
+  mediaType?: "image" | "video";
+  videoControls?: boolean;
 };
 
 /** Optimized image with a graceful fallback, so the demo never shows a broken image. */
-export default function Media({ src, alt, seed = "fusionfad", className, priority }: Props) {
+export default function Media({ src, alt, seed = "fusionfad", className, priority, mediaType = "image", videoControls = false }: Props) {
   const [url, setUrl] = useState(src);
   const bypassOptimizer = url.startsWith("data:") || url.startsWith("blob:");
+
+  if (mediaType === "video") {
+    return (
+      <video
+        src={url}
+        aria-label={alt}
+        className={`h-full w-full object-cover ${className || ""}`}
+        controls={videoControls}
+        autoPlay={!videoControls}
+        muted
+        loop={!videoControls}
+        playsInline
+        preload="metadata"
+      />
+    );
+  }
 
   return (
     <Image

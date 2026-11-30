@@ -32,7 +32,7 @@ export default function BoardView() {
           </p>
         </div>
         <div className="bh-aside">
-          <button className="btn solid" onClick={openUpload}>Upload a photo</button>
+          <button className="btn solid" onClick={openUpload}>Upload media</button>
           {!profile && <span>Sign in with Google to claim your @name</span>}
         </div>
       </section>

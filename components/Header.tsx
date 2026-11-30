@@ -11,6 +11,7 @@ import { nav } from "@/lib/data";
 
 const ease = [0.76, 0, 0.24, 1] as const;
 const links = nav.filter((n) => n.href !== "/");
+const brand = "FusionFad".split("");
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -19,12 +20,17 @@ export default function Header() {
   const lenis = useLenis();
   const { profile, openUpload, requestSignIn } = useBoard();
 
-  useEffect(() => setOpen(false), [pathname]);
+  // A new address (page or post closeup) always shows the header again.
+  useEffect(() => {
+    setOpen(false);
+    setTucked(false);
+  }, [pathname]);
 
   // Tuck the header away while reading down the page; bring it back on any upward scroll.
   useEffect(() => {
     if (!lenis) return;
-    const onScroll = (l: { direction: number; scroll: number }) => {
+    const onScroll = (l: { direction: number; scroll: number; isStopped: boolean }) => {
+      if (l.isStopped) return; // paused under a menu, sheet or post closeup
       if (l.scroll <= 240 || l.direction === -1) setTucked(false);
       else if (l.direction === 1) setTucked(true);
     };
@@ -63,8 +69,14 @@ export default function Header() {
         <nav aria-label="Primary" className="h-nav">
           {links.map((n) => item(n))}
         </nav>
-        <TransitionLink href="/" className="logo" aria-label="FusionFad home">
-          FusionFad
+        <TransitionLink
+          href="/"
+          className="logo flex items-end whitespace-nowrap font-[family-name:var(--font-display)] text-[clamp(1.4rem,1.65vw,1.85rem)] font-[500] leading-[.82] tracking-[-.02em]"
+          aria-label="FusionFad home"
+        >
+          {brand.map((letter, index) => (
+            <span className="inline-block" aria-hidden key={`${letter}-${index}`}>{letter}</span>
+          ))}
         </TransitionLink>
         <div className="h-right">
           {profile ? (

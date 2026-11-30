@@ -1,5 +1,16 @@
 import type { NextConfig } from "next";
 
+const r2PublicUrl = process.env.R2_PUBLIC_BASE_URL;
+const r2Pattern = (() => {
+  if (!r2PublicUrl) return [];
+  try {
+    const url = new URL(r2PublicUrl);
+    return [{ protocol: url.protocol.replace(":", "") as "http" | "https", hostname: url.hostname, pathname: `${url.pathname.replace(/\/$/, "")}/**` }];
+  } catch {
+    return [];
+  }
+})();
+
 const nextConfig: NextConfig = {
   // Seller pages live at /@handle (a folder named "@handle" would be a parallel route, so rewrite instead).
   async rewrites() {
@@ -9,6 +20,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com" },
       { protocol: "https", hostname: "picsum.photos" },
+      ...r2Pattern,
     ],
   },
 };

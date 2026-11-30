@@ -21,7 +21,6 @@ export default function ProfileView({ handle }: { handle: string }) {
   if (!seller) {
     return (
       <section className="page-head container profile-empty">
-        <p className="sh-label">Unclaimed</p>
         <h1 className="display h1">@{handle} is free</h1>
         <p className="lead">No one has claimed this name yet. Sign in and it can be yours.</p>
         <div className="profile-actions">
@@ -49,7 +48,7 @@ export default function ProfileView({ handle }: { handle: string }) {
         </dl>
         {isMe && (
           <div className="profile-actions">
-            <button className="btn solid" onClick={openUpload}>Upload a photo</button>
+            <button className="btn solid" onClick={openUpload}>Upload media</button>
             <button className="ulink" onClick={signOut}>Sign out</button>
           </div>
         )}
@@ -69,8 +68,8 @@ export default function ProfileView({ handle }: { handle: string }) {
           <Masonry pins={list} />
         ) : (
           <div className="empty">
-            <p>{tab === "saved" ? "Nothing saved yet. Tap Save on any post." : isMe ? "Your page is ready. Post your first photo." : "No posts yet."}</p>
-            {isMe && tab === "posts" && <button className="btn solid" onClick={openUpload}>Upload a photo</button>}
+            <p>{tab === "saved" ? "Nothing saved yet. Tap Save on any post." : isMe ? "Your page is ready. Post your first image or video." : "No posts yet."}</p>
+            {isMe && tab === "posts" && <button className="btn solid" onClick={openUpload}>Upload media</button>}
           </div>
         )}
       </section>

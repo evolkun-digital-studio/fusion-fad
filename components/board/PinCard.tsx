@@ -23,10 +23,10 @@ export default function PinCard({ pin }: { pin: Pin }) {
   const isSaved = saved.includes(pin.id);
 
   return (
-    <figure className="pin">
+    <figure className="pin group">
       <div className="pin-media" style={{ aspectRatio: cssRatio(pin.ratio) }}>
         <button className="pin-open" onClick={() => openPin(pin)} data-cursor="View" aria-label={`Open ${pin.title}`}>
-          <Media src={pin.src} alt={pin.title} seed={pin.id} />
+          <Media src={pin.src} alt={pin.title} seed={pin.id} mediaType={pin.mediaType} className="transition-transform duration-[1.2s] group-hover:scale-[1.04]" />
         </button>
         <span className="pin-ratio" aria-hidden>{pin.ratio}</span>
         <button className={`pin-save ${isSaved ? "is-saved" : ""}`} onClick={() => toggleSave(pin.id)} aria-pressed={isSaved}>

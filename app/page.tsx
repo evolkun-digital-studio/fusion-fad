@@ -7,8 +7,10 @@ import CoverStory from "@/components/home/CoverStory";
 import JournalGrid from "@/components/home/JournalGrid";
 import Band from "@/components/home/Band";
 import Newsletter from "@/components/home/Newsletter";
+import { getPublishedArticles } from "@/lib/content";
 
-export default function Home() {
+export default async function Home() {
+  const articles = await getPublishedArticles();
   return (
     <>
       <Hero />
@@ -17,7 +19,7 @@ export default function Home() {
       <BoardPreview />
       <Manifesto />
       <CoverStory />
-      <JournalGrid />
+      <JournalGrid articles={articles} />
       <Band />
       <Newsletter />
     </>

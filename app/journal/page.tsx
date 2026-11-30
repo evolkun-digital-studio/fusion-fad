@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import JournalList from "@/components/JournalList";
 import Reveal from "@/components/Reveal";
+import { getPublishedArticles } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Journal" };
 
-export default function JournalPage() {
+export default async function JournalPage() {
+  const articles = await getPublishedArticles();
   return (
     <>
       <section className="container page-head">
@@ -13,7 +15,7 @@ export default function JournalPage() {
           The <span className="italic">journal</span>
         </Reveal>
       </section>
-      <JournalList />
+      <JournalList articles={articles} />
     </>
   );
 }

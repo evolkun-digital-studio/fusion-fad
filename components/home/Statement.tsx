@@ -27,7 +27,7 @@ export default function Statement() {
           { xPercent: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "center center", scrub: true } }
         );
       });
-      gsap.from(".st-foot > *", {
+      gsap.from(".st-foot > p", {
         y: 20,
         opacity: 0,
         stagger: 0.1,

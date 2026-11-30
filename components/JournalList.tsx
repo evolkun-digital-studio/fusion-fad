@@ -3,11 +3,11 @@
 import { useState } from "react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import ArticleCard from "./ArticleCard";
-import { articles, categories } from "@/lib/data";
+import { categories, type Article } from "@/lib/data";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
-export default function JournalList() {
+export default function JournalList({ articles }: { articles: Article[] }) {
   const [filter, setFilter] = useState("All");
   const list = filter === "All" ? articles : articles.filter((a) => a.category === filter);
 

@@ -75,10 +75,12 @@ export type Pin = {
   ratio: string; // "w:h", e.g. "4:5"
   title: string;
   handle: string;
+  sellerName?: string;
   type: SellerType;
   link?: string;
+  mediaType?: "image" | "video";
   createdAt: number;
-  local?: boolean; // uploaded in this browser
+  local?: boolean; // created by a signed-in FusionFad account
 };
 
 const pin = (

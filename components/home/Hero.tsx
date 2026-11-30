@@ -2,10 +2,9 @@
 
 import { useRef } from "react";
 import { gsap, SplitText, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { TransitionLink, usePageReady } from "../Transition";
-import Arrow from "../Arrow";
+import { usePageReady } from "../Transition";
 import Media from "../Media";
-import { contactHref, looks } from "@/lib/data";
+import { looks } from "@/lib/data";
 
 const WORD = "FusionFad".split("");
 const HOLD = 5.5; // seconds each look stays on screen
@@ -68,7 +67,7 @@ export default function Hero() {
         .fromTo(".wordmark .ch > span", { y: 0, yPercent: 105 }, { yPercent: 0, duration: 1.4, stagger: 0.05, ease: "expo.out" }, 0.55)
         .set(".kicker", { visibility: "visible" }, 0.7)
         .from(kicker.lines, { yPercent: 110, duration: 1.2, stagger: 0.1, ease: "expo.out" }, 0.8)
-        .from(".hero-top > *, .hero-cta > *, .hero-foot > *", { opacity: 0, y: 12, duration: 1, stagger: 0.06, ease: "expo.out" }, 1)
+        .from(".hero-top > *, .hero-foot > *", { opacity: 0, y: 12, duration: 1, stagger: 0.06, ease: "expo.out" }, 1)
         .add(hold, 1.4);
 
       // Pause the loop while the hero is off screen.
@@ -143,14 +142,6 @@ export default function Hero() {
           <h1 className="kicker" style={{ visibility: "hidden" }}>
             The doctor for clothing brands.
           </h1>
-          <div className="hero-cta">
-            <a href={contactHref} className="btn white">
-              Book a free diagnosis <Arrow />
-            </a>
-            <TransitionLink href="/board" className="ulink">
-              Post on the board
-            </TransitionLink>
-          </div>
         </div>
         <div className="fit">
           <div className="wordmark" aria-label="FusionFad">
