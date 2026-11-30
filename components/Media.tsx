@@ -16,6 +16,12 @@ type Props = {
 /** Optimized image with a graceful fallback, so the demo never shows a broken image. */
 export default function Media({ src, alt, seed = "fusionfad", className, priority, mediaType = "image", videoControls = false }: Props) {
   const [url, setUrl] = useState(src);
+  // Follow a new src (the fallback below only replaces the current one after an error).
+  const [prev, setPrev] = useState(src);
+  if (src !== prev) {
+    setPrev(src);
+    setUrl(src);
+  }
   const bypassOptimizer = url.startsWith("data:") || url.startsWith("blob:");
 
   if (mediaType === "video") {

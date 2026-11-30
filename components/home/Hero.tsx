@@ -132,9 +132,9 @@ export default function Hero() {
       </div>
 
       <ul className="hero-top" aria-label="What we do">
-        <li className="tag">Brand building</li>
-        <li className="tag hide-sm">Sales</li>
-        <li className="tag">Shopify, Wix &amp; custom stores</li>
+        <li className="tag">Shopify, Wix, WordPress &amp; custom</li>
+        <li className="tag hide-sm">SEO, AEO &amp; GEO</li>
+        <li className="tag">Performance &amp; brand</li>
       </ul>
 
       <div className="hero-title">
@@ -153,7 +153,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-foot">
-          <span className="scroll-cue"><i /> For resellers, wholesalers &amp; retailers</span>
+          <span className="scroll-cue"><i /> For fashion brands in the UK, Europe &amp; US</span>
           <div className="hero-bars" role="group" aria-label="Cover looks">
             {looks.map((l, i) => (
               <button key={l.caption} onClick={() => goTo.current(i)} aria-label={`Show look: ${l.caption}`}>

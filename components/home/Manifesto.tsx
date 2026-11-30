@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const TEXT =
-  "Most clothing businesses don’t have a stock problem. They have a brand nobody remembers, a store that works against them, or prices that leave money on the rail. We find out which, and we fix it.";
+  "Most clothing brands don’t have a product problem. They have a store that loads slowly, a name that search engines and AI assistants don’t recognise, or ad spend that disappears before checkout. We find out which, and we fix it.";
 
 /** Words fill in from faint to ink as the paragraph scrolls through the viewport. */
 export default function Manifesto() {

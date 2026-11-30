@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import Media from "../Media";
 import Arrow from "../Arrow";
+import { TransitionLink } from "../Transition";
 import { statement } from "@/lib/data";
 
 /**
@@ -56,11 +56,12 @@ export default function Statement() {
 
       <div className="st-foot">
         <p className="lead">
-          Brand building, sales and store development for vintage resellers, wholesalers and retailers.
+          A studio for clothing brands. We build the store, get it found on Google and in AI answers, and bring in
+          customers who buy.
         </p>
-        <Link href="#services" className="btn">
-          See how it works <Arrow />
-        </Link>
+        <TransitionLink href="/services" className="btn">
+          Our services <Arrow />
+        </TransitionLink>
       </div>
     </section>
   );

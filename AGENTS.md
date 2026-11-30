@@ -14,6 +14,49 @@ fashion-editorial designer. It must never look like a generated template.
 Stack: Next.js (App Router), React 19, Tailwind CSS v4, GSAP (SplitText, ScrollTrigger),
 Motion, Lenis smooth scroll, Firebase Auth, MongoDB, Cloudflare R2.
 
+## Services and audience
+
+- **Services:** the six services live in `lib/services.ts`. That file is the single source
+  for the home index, `/services`, the footer and the structured data. Edit them there.
+  1. Store development (Shopify, Wix, WordPress, custom)
+  2. Redesign and replatforming
+  3. SEO, AEO and GEO
+  4. Performance marketing
+  5. Brand building
+  6. Sales and retention
+- **Audience:** fashion brands selling in the UK, the EU (France, Denmark and the rest of
+  Europe) and the US.
+- **Main call to action:** "Book a free diagnosis" (`contactHref`).
+
+## Logos and service visuals
+
+- **Where logos come from:** `lib/logos.ts`, generated from the `simple-icons` dev
+  dependency (CC0) by `node scripts/generate-logos.mjs`. They render in their own brand colour through
+  `<Logo>` or `<ToolList>` from `components/Logos.tsx`. Colours too pale to read on white
+  fall back to ink. Pass `tone="ink"` to follow the text colour instead.
+- **Adding a logo:** add its `si…` export to `scripts/generate-logos.mjs`
+  and run it again.
+- **Brands not in simple-icons:** OpenAI/ChatGPT, Klaviyo and Amazon asked to be removed.
+  Write their names as plain text. Never redraw or download their marks.
+- **Service visuals:** each service has a monochrome mock-up of the work itself in
+  `components/services/ServiceVisual.tsx` (a store, a search result, an ad and so on).
+  - "Your Brand" stands in for the client.
+  - Keep the visuals illustrative: no real client names and no result figures.
+
+## Voice
+
+- **Spelling:** British English (optimisation, colour, programme). The page language is `en-GB`.
+- **Tone:** calm, precise and plain, like a good tailor explaining a fitting. Short sentences.
+  Say what we do and what the customer gets.
+- **Words to avoid:** "unlock", "elevate", "seamless", "cutting-edge", "solutions",
+  "world-class", "game-changer", "revolutionise", "empower" and "take it to the next level".
+- **Invented facts:** none. No made-up clients, numbers, awards, team size or guarantees. If
+  a claim needs a fact we don't have, leave it out.
+- **The doctor metaphor:** "The doctor for clothing brands", diagnosis, treatment plan,
+  check-ups. Use it lightly, at most once per section.
+- **Headings:** sentence case, no full stop, except deliberate statement lines like
+  "Build the store. Get found. Grow the sales."
+
 ## Design direction
 
 The site follows fashion-house and magazine websites, not SaaS landing pages.
@@ -35,7 +78,9 @@ The site follows fashion-house and magazine websites, not SaaS landing pages.
 Do not add any of these:
 
 - Gradients on text, buttons or backgrounds. Glows, blurs, glassmorphism, coloured shadows.
-- Accent colours. The palette is ink, paper and greys only. Colour comes from the photographs.
+- Accent colours in the interface. Text, buttons and rules are ink, paper and greys only.
+  Colour comes from three places only: the photographs, brand logos in their own colours,
+  and the muted grounds behind the service visuals (`grounds` in `ServiceVisual.tsx`).
 - Additional font families, serif or italic "elegance" accents, or emoji.
 - Badge or pill labels above headings ("✨ New", "Trusted by…", "AI-powered").
   The single `sh-label` per section is the only eyebrow.

@@ -13,10 +13,10 @@ export default function Newsletter() {
         <p className="sh-label">Newsletter</p>
         <div className="nl-main">
           <Reveal as="h2" className="display nl-title">
-            Sunday letters
+            The Sunday letter
           </Reveal>
           <p className="lead">
-            One email a week. The best of the journal, a short reading list and nothing you will want to unsubscribe from.
+            One email a week on selling fashion online: what is working in stores, search and ads, plus the best of the journal.
           </p>
           <AnimatePresence mode="wait">
             {sent ? (

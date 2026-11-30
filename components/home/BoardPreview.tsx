@@ -24,7 +24,7 @@ export default function BoardPreview() {
       </header>
 
       <div className="bp-window container">
-        <Masonry pins={pins.slice(0, 20)} cols={{ base: 2, md: 3, lg: 4, xl: 5 }} />
+        <Masonry pins={pins.slice(0, 15)} cols={{ base: 2, md: 3, lg: 4, xl: 5 }} />
         <div className="bp-fade">
           <div className="bp-actions">
             <button className="btn solid" onClick={openUpload}>Upload a photo</button>

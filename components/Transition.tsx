@@ -36,6 +36,7 @@ const labelFor = (href: string) => {
   if (href.startsWith("/journal")) return "Journal";
   if (href.startsWith("/about")) return "About";
   if (href.startsWith("/board")) return "The board";
+  if (href.startsWith("/services")) return "Services";
   if (href.startsWith("/@")) return href.slice(1);
   return "FusionFad";
 };
@@ -53,6 +54,14 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
 
   const navigate = useCallback(
     (href: string) => {
+      const [path, hash] = href.split("#");
+      // Same page with a #section: glide to it instead of running the curtain.
+      if (path === pathname && hash) {
+        const target = document.getElementById(hash);
+        if (target) lenis?.scrollTo(target, { duration: 1.6, offset: -88 });
+        window.history.replaceState(window.history.state, "", href);
+        return;
+      }
       if (busy.current || href === pathname) return;
       busy.current = true;
       pending.current = href;
@@ -77,11 +86,19 @@ export function TransitionProvider({ children }: { children: React.ReactNode }) 
     if (!pending.current) return;
     pending.current = null;
 
-    window.scrollTo(0, 0);
-    lenis?.scrollTo(0, { immediate: true, force: true });
+    // Land on the #section when the link named one, otherwise at the top.
+    // Measured from the real scroll position: Lenis may still hold the previous page's value.
+    const land = () => {
+      const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+      const y = target ? Math.max(0, target.getBoundingClientRect().top + window.scrollY - 88) : 0;
+      window.scrollTo(0, y);
+      lenis?.scrollTo(y, { immediate: true, force: true });
+    };
+    land();
 
     const raf = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
+      land(); // again, once pinned sections have settled their spacing
       setReady(true);
       gsap
         .timeline({

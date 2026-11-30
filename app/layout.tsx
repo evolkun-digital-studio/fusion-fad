@@ -18,7 +18,7 @@ const sans = Google_Sans_Flex({
 export const metadata: Metadata = {
   title: { default: "FusionFad — The doctor for clothing brands", template: "%s — FusionFad" },
   description:
-    "Brand building, sales and Shopify, Wix or custom store development for vintage resellers, wholesalers and retailers. Plus a free board to show your work.",
+    "A studio for fashion brands in the UK, Europe and the US: Shopify, Wix, WordPress and custom stores, SEO, AEO and GEO, performance marketing, brand building and sales.",
   openGraph: { title: "FusionFad", description: "The doctor for clothing brands.", type: "website" },
 };
 
@@ -26,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en-GB" className={sans.variable}>
       <body>
         <SmoothScroll>
           <TransitionProvider>

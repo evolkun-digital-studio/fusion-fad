@@ -35,7 +35,7 @@ export const statement = [
   },
 ];
 
-export const contactHref = "mailto:hello@fusionfad.com?subject=Consultation";
+export const contactHref = "mailto:hello@fusionfad.com?subject=Free%20diagnosis";
 
 export type SellerType =
   | "Vintage reseller"
@@ -103,134 +103,48 @@ const pin = (
   };
 };
 
-/** Board pins shown to everyone. Uploads from this browser appear above them. */
+/** Product photographs for illustrations (the service mock-ups), framed 4:5. */
+export const productShots = [
+  framed("photo-1612336307429-8a898d10e223", 640, 4, 5),
+  framed("photo-1520006403909-838d6b92c22e", 640, 4, 5),
+  framed("photo-1581044777550-4cfa60707c03", 640, 4, 5),
+  framed("photo-1600091166971-7f9faad6c1e2", 640, 4, 5),
+  framed("photo-1566174053879-31528523f8ae", 640, 4, 5),
+  framed("photo-1532453288672-3a27e9be9efd", 640, 4, 5),
+  framed("photo-1534528741775-53994a69daeb", 640, 4, 5),
+  framed("photo-1502716119720-b23a93e5fe1b", 640, 4, 5),
+  framed("photo-1516762689617-e1cffcef479d", 640, 4, 5),
+  framed("photo-1562572159-4efc207f5aff", 640, 4, 5),
+  framed("photo-1524504388940-b1c1722653e1", 640, 4, 5),
+  framed("photo-1617137968427-85924c800a22", 640, 4, 5),
+  framed("photo-1525507119028-ed4c629a60a3", 640, 4, 5),
+  framed("photo-1495385794356-15371f348c31", 640, 4, 5),
+  framed("photo-1550614000-4895a10e1bfd", 640, 4, 5),
+  framed("photo-1621072156002-e2fccdc0b176", 640, 4, 5),
+  framed("photo-1558171813-4c088753af8f", 640, 4, 5),
+  framed("photo-1475180098004-ca77a66827be", 640, 4, 5),
+];
+
+/** Board pins shown to everyone: vintage, thrift and second-hand stock. Uploads appear above them. */
 export const seedPins: Pin[] = [
-  pin(
-    "s1",
-    "photo-1612336307429-8a898d10e223",
-    "9:16",
-    "Red crepe gown, one of one",
-    "atelier-noor",
-  ),
-  pin(
-    "s2",
-    "photo-1520006403909-838d6b92c22e",
-    "1:1",
-    "Printed silk, rail of forty",
-    "loomhouse-wholesale",
-  ),
-  pin(
-    "s3",
-    "photo-1581044777550-4cfa60707c03",
-    "4:5",
-    "Tulle blouse, 90s",
-    "bombay-vintage-co",
-  ),
-  pin(
-    "s4",
-    "photo-1600091166971-7f9faad6c1e2",
-    "3:4",
-    "Check wool suit, deadstock",
-    "second-stitch",
-  ),
-  pin(
-    "s5",
-    "photo-1566174053879-31528523f8ae",
-    "4:5",
-    "Plum velvet drop",
-    "kora-studio",
-  ),
-  pin(
-    "s6",
-    "photo-1532453288672-3a27e9be9efd",
-    "16:9",
-    "Shop window, Saturday",
-    "the-rail-room",
-  ),
-  pin(
-    "s7",
-    "photo-1534528741775-53994a69daeb",
-    "2:3",
-    "Navy merino, studio",
-    "kora-studio",
-  ),
-  pin(
-    "s8",
-    "photo-1502716119720-b23a93e5fe1b",
-    "9:16",
-    "Polka silk, bias cut",
-    "bombay-vintage-co",
-  ),
-  pin(
-    "s9",
-    "photo-1516762689617-e1cffcef479d",
-    "1:1",
-    "Knitwear bundle, 25 pcs",
-    "loomhouse-wholesale",
-  ),
-  pin(
-    "s10",
-    "photo-1562572159-4efc207f5aff",
-    "4:5",
-    "Ink cotton set",
-    "atelier-noor",
-  ),
-  pin(
-    "s11",
-    "photo-1524504388940-b1c1722653e1",
-    "3:4",
-    "Sheer organza top",
-    "second-stitch",
-  ),
-  pin(
-    "s12",
-    "photo-1617137968427-85924c800a22",
-    "2:3",
-    "Cobalt two-piece",
-    "the-rail-room",
-  ),
-  pin(
-    "s13",
-    "photo-1525507119028-ed4c629a60a3",
-    "4:3",
-    "Denim and stripes, flat lay",
-    "bombay-vintage-co",
-  ),
-  pin(
-    "s14",
-    "photo-1495385794356-15371f348c31",
-    "9:16",
-    "Teal satin jumpsuit",
-    "kora-studio",
-  ),
-  pin(
-    "s15",
-    "photo-1550614000-4895a10e1bfd",
-    "4:5",
-    "Sequin co-ords, mixed sizes",
-    "loomhouse-wholesale",
-  ),
-  pin(
-    "s16",
-    "photo-1621072156002-e2fccdc0b176",
-    "3:4",
-    "White shirt, grey trouser",
-    "the-rail-room",
-  ),
-  pin(
-    "s17",
-    "photo-1558171813-4c088753af8f",
-    "1:1",
-    "Washed oxford, restock",
-    "atelier-noor",
-  ),
-  pin(
-    "s18",
-    "photo-1475180098004-ca77a66827be",
-    "4:5",
-    "Stone knit, one size",
-    "second-stitch",
-  ),
+  pin("s1", "photo-1582719188393-bb71ca45dbb9", "4:5", "Wool jumpers, sorted by colour", "second-stitch"),
+  pin("s2", "photo-1520006403909-838d6b92c22e", "1:1", "Printed shirts, rail of forty", "loomhouse-wholesale"),
+  pin("s3", "photo-1559551409-dadc959f76b8", "3:4", "Leather jackets, 80s and 90s", "bombay-vintage-co"),
+  pin("s4", "photo-1614990354198-b06764dcb13c", "4:5", "Washed denim, one of each", "second-stitch"),
+  pin("s5", "photo-1759630814559-f9fffe187384", "2:3", "Saturday at the shop", "the-rail-room"),
+  pin("s6", "photo-1453486030486-0a5ffcd82cd9", "4:3", "New rail, just in", "the-rail-room"),
+  pin("s7", "photo-1603400521630-9f2de124b33b", "3:4", "Neutral edit, linen and cotton", "atelier-noor"),
+  pin("s8", "photo-1709916306473-429270ca4448", "9:16", "Work jacket, one of one", "bombay-vintage-co"),
+  pin("s9", "photo-1484502249930-e1da807099a5", "1:1", "Mixed bundle, 25 pieces", "loomhouse-wholesale"),
+  pin("s10", "photo-1666861585341-5bd1e7b1ed71", "4:5", "Straight-leg jeans, W32", "second-stitch"),
+  pin("s11", "photo-1630797160982-553facf1c3cc", "3:4", "Suede jacket and wool cap", "kora-studio"),
+  pin("s12", "photo-1647664856968-880b8eccd588", "2:3", "Cotton shirts, restock", "atelier-noor"),
+  pin("s13", "photo-1685875018097-3a93223dfac8", "4:3", "Sorting the new stock", "loomhouse-wholesale"),
+  pin("s14", "photo-1788095905385-f9361e8adc6d", "16:9", "Sunday market stall", "bombay-vintage-co"),
+  pin("s15", "photo-1770825491966-7b9c3124edad", "4:5", "Printed blouses and scarves", "kora-studio"),
+  pin("s16", "photo-1582116850476-002a84f235d3", "9:16", "Red tea dress, 70s", "second-stitch"),
+  pin("s17", "photo-1445205170230-053b83016050", "1:1", "Colour-sorted rail", "the-rail-room"),
+  pin("s18", "photo-1709916314093-5bbc88f6ee8c", "4:5", "Western shirt, pearl snaps", "bombay-vintage-co"),
 ];
 
 /** Hero cover looks. They rotate on a slow loop behind the wordmark. */
@@ -504,7 +418,7 @@ export const categories = [
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/#services", label: "How it works" },
+  { href: "/services", label: "Services" },
   { href: "/board", label: "Board" },
   { href: "/journal", label: "Journal" },
   { href: "/about", label: "About" },

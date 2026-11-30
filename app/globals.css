@@ -292,7 +292,7 @@ figcaption {
   font-size: var(--fs-title);
   line-height: 1.04;
   letter-spacing: -0.03em;
-  max-width: 15ch;
+  max-width: 25ch;
 }
 .sh-aside {
   grid-column: 10 / 13;
@@ -803,41 +803,6 @@ figcaption {
 }
 
 /* ---------- cover story ---------- */
-.cover {
-  align-items: start;
-}
-.cover-link {
-  grid-column: 1 / 8;
-  display: block;
-}
-.cover-media {
-  aspect-ratio: 4 / 5;
-}
-.cover-text {
-  grid-column: 9 / 13;
-  position: sticky;
-  top: calc(var(--head) + 24px);
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 24px;
-}
-.cover-text .h1 {
-  max-width: none;
-}
-.cover-meta {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
-  padding-block: 16px;
-  border-block: 1px solid var(--line);
-  font-size: var(--fs-sm);
-}
-.cover-meta dt {
-  color: var(--muted);
-  margin-bottom: 2px;
-}
 
 /* ---------- point of view ---------- */
 .manifesto {
@@ -953,7 +918,6 @@ figcaption {
 .band-shade {
   position: absolute;
   inset: 0;
-  opacity: 0;
   background: linear-gradient(
     rgba(0, 0, 0, 0.18),
     rgba(0, 0, 0, 0.32) 50%,
@@ -974,7 +938,7 @@ figcaption {
   line-height: 1;
   letter-spacing: -0.035em;
   white-space: nowrap;
-  color: var(--ink);
+  color: #fff; /* sits on the photograph from the first frame */
   pointer-events: none;
 }
 .band-word span {
@@ -1238,36 +1202,6 @@ figcaption {
   color: var(--ink);
 }
 
-.about-split {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-}
-.about-split > :first-child {
-  grid-column: 1 / 6;
-}
-.about-split > :last-child {
-  grid-column: 7 / 12;
-}
-.values {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
-  border-top: 1px solid var(--line);
-  padding-top: 32px;
-}
-.values h4 {
-  font-family: var(--font-display);
-  font-weight: var(--w-head);
-  font-size: var(--fs-h3);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  margin-bottom: 8px;
-}
-.values p {
-  color: var(--ink-2);
-  max-width: 32ch;
-}
 
 /* ---------- board ---------- */
 .board-head {
@@ -1446,30 +1380,26 @@ figcaption {
   line-height: 1;
 }
 
+/* About one and a half rows of posts. A row is roughly 1.25 column widths plus its caption,
+   and the masonry shows 5 / 4 / 3 / 2 columns at these widths (see Masonry.tsx). */
 .board-preview .bp-window {
   position: relative;
-  max-height: calc(64vw + 140px);
+  max-height: calc(37vw + 80px);
   overflow: clip;
 }
-@media (max-width: 1280px) {
-  .board-preview .bp-window {
-    max-height: calc(80vw + 140px);
-  }
+@media (max-width: 1279px) {
+  .board-preview .bp-window { max-height: calc(47vw + 80px); }
 }
-@media (max-width: 900px) {
-  .board-preview .bp-window {
-    max-height: calc(104vw + 140px);
-  }
+@media (max-width: 899px) {
+  .board-preview .bp-window { max-height: calc(62vw + 80px); }
 }
-@media (max-width: 560px) {
-  .board-preview .bp-window {
-    max-height: calc(160vw + 140px);
-  }
+@media (max-width: 559px) {
+  .board-preview .bp-window { max-height: calc(94vw + 80px); }
 }
 .bp-fade {
   position: absolute;
   inset: auto 0 0 0;
-  height: 30%;
+  height: 55%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1873,13 +1803,6 @@ figcaption {
     grid-column: 9 / 13;
   }
 
-  .cover-link {
-    grid-column: 1 / 8;
-  }
-  .cover-text {
-    grid-column: 8 / 13;
-  }
-
   .manifesto-text {
     grid-column: 1 / -1;
     margin-top: 24px;
@@ -1961,20 +1884,6 @@ figcaption {
   .article-body .prose {
     grid-column: 1 / 12;
   }
-  .about-split > :first-child,
-  .about-split > :last-child {
-    grid-column: 1 / -1;
-  }
-  .about-split > :last-child {
-    margin-top: 32px;
-  }
-}
-
-/* Tablet only: the cover text column is narrow here, so step the headline down one size. */
-@media (min-width: 721px) and (max-width: 1024px) {
-  .cover-text .h1 {
-    font-size: var(--fs-h2);
-  }
 }
 
 /* ==========================================================================
@@ -2025,15 +1934,6 @@ figcaption {
     justify-self: start;
     text-align: left;
     margin-top: 16px;
-  }
-
-  .cover-link,
-  .cover-text {
-    grid-column: 1 / -1;
-  }
-  .cover-text {
-    position: static;
-    margin-top: 32px;
   }
 
   .st-pill {
@@ -2123,10 +2023,6 @@ figcaption {
   }
   .ah-media {
     aspect-ratio: 4 / 5;
-  }
-  .values {
-    grid-template-columns: 1fr;
-    gap: 32px;
   }
 }
 

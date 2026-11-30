@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { TransitionLink } from "./Transition";
-import { categories } from "@/lib/data";
+import { contactHref } from "@/lib/data";
+import { services } from "@/lib/services";
 
 export default function Footer() {
   const ref = useRef<HTMLElement>(null);
@@ -27,24 +28,27 @@ export default function Footer() {
       <div className="g12 footer-cols">
         <div className="fc-about">
           <h5>FusionFad</h5>
-          <p>A journal about clothes, the people who make them and the people who wear them well.</p>
+          <p>Store development, search and growth for fashion brands in the UK, Europe and the US.</p>
+          <a href={contactHref} className="btn light mt-6">Book a free diagnosis</a>
         </div>
         <div className="fc-col">
-          <h5>Read</h5>
+          <h5>Services</h5>
           <ul>
-            {categories.slice(0, 4).map((c) => (
-              <li key={c}>
-                <TransitionLink href="/journal" className="ulink">{c}</TransitionLink>
+            {services.map((s) => (
+              <li key={s.slug}>
+                <TransitionLink href={`/services#${s.slug}`} className="ulink">{s.title}</TransitionLink>
               </li>
             ))}
           </ul>
         </div>
         <div className="fc-col">
-          <h5>House</h5>
+          <h5>Studio</h5>
           <ul>
             <li><TransitionLink href="/about" className="ulink">About</TransitionLink></li>
+            <li><TransitionLink href="/journal" className="ulink">Journal</TransitionLink></li>
+            <li><TransitionLink href="/board" className="ulink">Board</TransitionLink></li>
             <li><Link href="/#newsletter" className="ulink">Newsletter</Link></li>
-            <li><a href="mailto:hello@fusionfad.com" className="ulink">Contact</a></li>
+            <li><a href="mailto:hello@fusionfad.com" className="ulink">hello@fusionfad.com</a></li>
           </ul>
         </div>
         <div className="fc-col">
@@ -67,7 +71,7 @@ export default function Footer() {
 
       <div className="footer-base">
         <span>© 2026 FusionFad</span>
-        <span>Made with care in India</span>
+        <span>Working with brands across the UK, Europe and the US</span>
       </div>
     </footer>
   );
