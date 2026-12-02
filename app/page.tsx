@@ -15,7 +15,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
-      <Statement />
+      {/* <Statement /> */}
       <Services />
       <Manifesto />
       <Why />

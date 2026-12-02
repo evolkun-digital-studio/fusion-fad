@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Google_Sans_Flex } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { TransitionProvider } from "@/components/Transition";
@@ -7,13 +6,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
 import BoardProvider from "@/components/board/BoardProvider";
-
-const sans = Google_Sans_Flex({
-  subsets: ["latin"],
-  axes: ["opsz", "slnt", "wdth"],
-  variable: "--font-sans",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: { default: "FusionFad — The doctor for clothing brands", template: "%s — FusionFad" },
@@ -26,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={sans.variable}>
+    <html lang="en-GB">
       <body>
         <SmoothScroll>
           <TransitionProvider>

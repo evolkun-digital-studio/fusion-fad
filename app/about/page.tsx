@@ -60,7 +60,7 @@ export default function AboutPage() {
         <h2 className="col-span-7 max-w-[16ch] font-display text-title leading-[1.04] tracking-[-.03em] font-head tablet:col-span-full">
           Start with a free diagnosis
         </h2>
-        <div className="col-span-5 flex flex-wrap items-end justify-end gap-2.5 tablet:col-span-full tablet:justify-start">
+        <div className="col-span-5 mt-8 flex flex-wrap items-end justify-end gap-2.5 tablet:col-span-full tablet:justify-start">
           <a href={contactHref} className="btn solid">
             Book a free diagnosis <Arrow />
           </a>

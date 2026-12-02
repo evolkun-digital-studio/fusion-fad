@@ -7,11 +7,11 @@
    ========================================================================== */
 @theme {
   --font-display:
-    var(--font-sans), "SF Pro Display", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
   --font-text:
-    var(--font-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text",
-    "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
 }
 
 @theme inline {
@@ -84,23 +84,15 @@
   --fs-body: clamp(15px, 14.65px + 0.094vw, 16px); /* body copy */
   --fs-lead: clamp(17px, 15.94px + 0.282vw, 20px); /* intro paragraphs */
   --fs-h3: clamp(18px, 15.89px + 0.563vw, 24px); /* card titles */
-  --fs-h2: clamp(
-    24px,
-    19.77px + 1.127vw,
-    36px
-  ); /* h2: sub-headlines, card leads */
-  --fs-title: clamp(28px, 19.55px + 2.254vw, 52px); /* section titles */
-  --fs-h1: clamp(
-    34px,
-    23.44px + 2.817vw,
-    64px
-  ); /* h1: page heads, cover, statement, newsletter */
+  --fs-h2: clamp(24px, 21.18px + 0.751vw, 32px); /* sub-headlines */
+  --fs-title: clamp(24px, 16.96px + 1.878vw, 44px); /* section titles */
+  --fs-h1: clamp(28px, 22.37px + 1.502vw, 44px); /* page heads */
   --fs-quote: clamp(22px, 17.07px + 1.315vw, 36px); /* point of view */
   --fs-kicker: clamp(18px, 15.18px + 0.751vw, 26px); /* hero line */
-  --fs-statement: clamp(36px, 9.24px + 7.136vw, 112px); /* opening statement */
-  --fs-band: clamp(40px, 20.28px + 5.258vw, 96px); /* made to last */
+  --fs-statement: clamp(28px, 22.37px + 1.502vw, 44px); /* opening statement */
+  --fs-band: clamp(28px, 22.37px + 1.502vw, 44px); /* made to last */
 
-  /* weights: Google Sans Flex is variable, so in-between weights are real */
+  /* SF Pro uses a restrained editorial weight range. */
   --w-regular: 400;
   --w-ui: 450;
   --w-head: 500;
