@@ -20,7 +20,10 @@ The visual site works without service credentials. Google sign-in, persistent po
 2. In Authentication, enable the Google provider.
 3. Add the site domains under Authentication → Settings → Authorized domains.
 4. Copy the Web app values into the `NEXT_PUBLIC_FIREBASE_*` variables.
-5. Create a Firebase Admin service account and add its project ID, client email, and private key to the server-only variables.
+5. Set `FIREBASE_ADMIN_PROJECT_ID` to the same project ID. The server verifies Firebase ID tokens against Google's public certificates; the current sign-in flow does not need a service-account private key. If you add privileged Auth API operations, configure the server-only client email and private key together, or use Application Default Credentials.
+6. Set `MONGODB_URI` and optionally `MONGODB_DB`. Sign-in loads the seller profile from MongoDB, so the database must be available to complete account setup.
+
+For local development, explicitly add `localhost` under authorised domains. For production, add `fusionfad.com` and `www.fusionfad.com`. After changing `.env.local`, restart the development server. Use **Continue with Google** on the Board, choose an account, and create a seller profile. Reload to check that the account remains signed in, then sign out.
 
 ### MongoDB
 

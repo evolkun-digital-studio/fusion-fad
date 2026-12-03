@@ -2,6 +2,7 @@ import "server-only";
 
 import type { DecodedIdToken } from "firebase-admin/auth";
 import { getFirebaseAdminAuth } from "@/lib/firebase/admin";
+import { DatabaseUnavailableError } from "@/lib/errors";
 
 export async function requireUser(request: Request): Promise<DecodedIdToken> {
   const authorization = request.headers.get("authorization");
@@ -19,6 +20,9 @@ export function authError(error: unknown) {
     return Response.json({ error: "Please sign in with Google." }, { status: 401 });
   }
   console.error(error);
+  if (error instanceof DatabaseUnavailableError) {
+    return Response.json({ error: "Account services are temporarily unavailable. Please try again later." }, { status: 503 });
+  }
   return Response.json({ error: "Something went wrong. Please try again." }, { status: 500 });
 }
 
