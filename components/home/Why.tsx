@@ -32,13 +32,13 @@ const reasons = [
  */
 export default function Why() {
   return (
-    <section className="section">
-      <header className="sh g12">
-        <p className="sh-label">Why FusionFad</p>
-        <Reveal as="h2" className="sh-title display">
+    <section className="section py-12">
+      <header className="sh g12 mb-6">
+        <p className="sh-label row-start-1">Why FusionFad</p>
+        <Reveal as="h2" className="sh-title display col-span-9 col-start-1 row-start-2 mt-4 max-w-none tablet:col-span-8 phone:col-span-full">
           A studio that only works with fashion
         </Reveal>
-        <p className="sh-aside">For independent labels, retailers, wholesalers and vintage resellers.</p>
+        <p className="sh-aside row-start-2 phone:row-start-auto">For independent labels, retailers, wholesalers and vintage resellers.</p>
       </header>
 
       <ul className="g12 items-start gap-y-14">

@@ -15,7 +15,7 @@ export default function BoardPreview() {
       <header className="sh g12">
         <p className="sh-label">The board</p>
         <Reveal as="h2" className="sh-title display">
-          Show the work, free
+          Your Work.Your Stage
         </Reveal>
         <p className="sh-aside">
           Post your pieces in any format, from 9:16 to 1:1. Sign in with Google and your shop gets its own page at
